@@ -2,7 +2,7 @@
   "name": "BanInItemSet",
   "namespace": "JonathanFox",
   "version_number": "1.0.0",
-  "description": "在物品套组界面双击或右键道具/武器即可将其禁用（武器按整个系列禁用），禁用数据按套组以 JSON 存储。Double-click or right-click items or weapons in the item sets menu to ban them from loot and shop pools (weapons are banned as a whole family by weapon_id). Bans are stored per item set in a JSON file.",
+  "description": "在物品套组界面，双击或右键点击道具或武器，或选中后按键盘 E / Xbox 手柄 X / PlayStation 手柄方块键，即可禁用或解除禁用。武器按整个系列禁用，禁用数据按套组以 JSON 存储。In the Item Sets menu, double-click or right-click an item or weapon, or focus it and press E on the keyboard, X on Xbox, or Square on PlayStation to toggle its ban from loot and shop pools. Bans apply to the entire weapon family and are stored per item set in a JSON file.",
   "website_url": "",
   "dependencies": [],
   "extra": {

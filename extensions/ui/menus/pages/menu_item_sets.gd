@@ -46,26 +46,33 @@ func _focus(_button) -> void:
 	_baninset_refresh_masks()
 
 func _input(event):
-	if not visible:
+	if not is_visible_in_tree():
 		return
-	var toggle_requested = false
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == BUTTON_LEFT and event.doubleclick:
-			toggle_requested = true
-		elif event.button_index == BUTTON_RIGHT:
-			toggle_requested = true
-	if toggle_requested:
-		var element = _baninset_find_hovered_element()
-		if element != null and element.item != null and not element.item.is_locked:
-			ItemService.baninset_toggle(_baninset_current_set_id, element.item)
-			_baninset_refresh_masks()
+	var mouse_gesture = event is InputEventMouseButton and event.pressed and (
+		event.button_index == BUTTON_RIGHT or (event.button_index == BUTTON_LEFT and event.doubleclick)
+	)
+	var select_pressed = event.is_action_pressed("ui_select")
+	if not mouse_gesture and not select_pressed:
+		return
+	var element = _baninset_find_target_element(mouse_gesture)
+	if element == null or element.item == null or element.item.is_locked:
+		return
+	ItemService.baninset_toggle(_baninset_current_set_id, element.item)
+	_baninset_refresh_masks()
+	if select_pressed:
+		get_tree().set_input_as_handled()
 
-func _baninset_find_hovered_element():
+func _baninset_find_target_element(use_mouse: bool):
+	var focused = null if use_mouse else get_focus_owner()
 	for inventory in _baninset_inventories():
 		if inventory == null or not inventory.visible:
 			continue
 		for element in inventory._elements.get_children():
-			if element.is_visible_in_tree() and element.get_global_rect().has_point(element.get_global_mouse_position()):
+			if not element.is_visible_in_tree():
+				continue
+			if use_mouse and element.get_global_rect().has_point(element.get_global_mouse_position()):
+				return element
+			if element == focused:
 				return element
 	return null
 
